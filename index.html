@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guys Night — Top Secret</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f0f1a;
+      font-family: 'Inter', sans-serif;
+      color: #e0d9c8;
+      overflow: hidden;
+    }
+
+    /* Animated background particles */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,215,0,0.3), transparent),
+        radial-gradient(2px 2px at 40% 70%, rgba(255,215,0,0.2), transparent),
+        radial-gradient(2px 2px at 60% 20%, rgba(255,215,0,0.3), transparent),
+        radial-gradient(2px 2px at 80% 60%, rgba(255,215,0,0.2), transparent),
+        radial-gradient(2px 2px at 10% 80%, rgba(255,215,0,0.15), transparent),
+        radial-gradient(2px 2px at 90% 40%, rgba(255,215,0,0.2), transparent);
+      animation: twinkle 4s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      max-width: 520px;
+    }
+
+    /* === ENVELOPE (LOCKED STATE) === */
+    .envelope {
+      background: linear-gradient(145deg, #2a1f0e, #1a1408);
+      border: 2px solid #6b5328;
+      border-radius: 12px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow:
+        0 0 40px rgba(107, 83, 40, 0.3),
+        inset 0 0 30px rgba(0,0,0,0.4);
+      transition: all 0.6s ease;
+    }
+
+    .envelope.hidden { display: none; }
+
+    .seal {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      background: radial-gradient(circle, #c9a84c, #8b6914);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 0 20px rgba(201, 168, 76, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.4); }
+      50% { box-shadow: 0 0 35px rgba(201, 168, 76, 0.7); }
+    }
+
+    .envelope h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.4rem;
+      color: #c9a84c;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .envelope .subtitle {
+      font-size: 0.85rem;
+      color: #8a7d65;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    .riddle-box {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid #4a3d20;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .riddle-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #6b5328;
+      margin-bottom: 10px;
+    }
+
+    .riddle-text {
+      font-size: 1.05rem;
+      color: #d4c59e;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(0,0,0,0.4);
+      border: 2px solid #4a3d20;
+      border-radius: 8px;
+      color: #e0d9c8;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .input-group input::placeholder {
+      color: #5a5040;
+    }
+
+    .input-group input:focus {
+      border-color: #c9a84c;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6b5328, #c9a84c);
+      border: none;
+      border-radius: 8px;
+      color: #1a1408;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201, 168, 76, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .error-msg {
+      color: #c94c4c;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      min-height: 20px;
+      transition: opacity 0.3s;
+    }
+
+    /* === LETTER (UNLOCKED STATE) === */
+    .letter {
+      display: none;
+      text-align: center;
+    }
+
+    .letter.visible {
+      display: block;
+      animation: letterReveal 0.8s ease-out;
+    }
+
+    @keyframes letterReveal {
+      0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-header {
+      margin-bottom: 28px;
+    }
+
+    .checkmark {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 16px;
+      background: radial-gradient(circle, #2ecc71, #1a9c4a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 0 30px rgba(46, 204, 113, 0.4);
+      animation: popIn 0.5s ease-out 0.3s both;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); }
+      70% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .letter-header h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.3rem;
+      color: #2ecc71;
+      margin-bottom: 4px;
+    }
+
+    .letter-header p {
+      color: #8a7d65;
+      font-size: 0.85rem;
+    }
+
+    .letter-body {
+      background: linear-gradient(145deg, #2a1f0e, #1a1408);
+      border: 2px solid #6b5328;
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: 0 0 40px rgba(107, 83, 40, 0.3);
+      text-align: left;
+    }
+
+    .letter-body .greeting {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      color: #c9a84c;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(107, 83, 40, 0.25);
+    }
+
+    .detail-row:last-child { border-bottom: none; }
+
+    .detail-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      width: 36px;
+      text-align: center;
+    }
+
+    .detail-content label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #6b5328;
+      margin-bottom: 4px;
+    }
+
+    .detail-content span {
+      font-size: 0.95rem;
+      color: #d4c59e;
+      line-height: 1.5;
+    }
+
+    .detail-content a {
+      color: #c9a84c;
+      text-decoration: none;
+    }
+
+    .detail-content a:hover {
+      text-decoration: underline;
+    }
+
+    .reminder {
+      text-align: center;
+      margin-top: 24px;
+      padding: 16px;
+      background: rgba(201, 168, 76, 0.08);
+      border: 1px dashed #4a3d20;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #c9a84c;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- LOCKED STATE -->
+    <div class="envelope" id="envelope">
+      <div class="seal">&#x1F512;</div>
+      <h1>CLASSIFIED</h1>
+      <p class="subtitle">Guys Night Intelligence Briefing</p>
+
+      <div class="riddle-box">
+        <div class="riddle-label">The Riddle</div>
+        <p class="riddle-text">"To gain access to this information, you must answer the riddle &mdash; What do they call you when you are found on the online battlefield?"</p>
+      </div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="answer"
+          placeholder="Enter your gamertag..."
+          autocomplete="off"
+        />
+      </div>
+      <button class="submit-btn" id="submitBtn">BREAK THE SEAL</button>
+      <p class="error-msg" id="errorMsg"></p>
+    </div>
+
+    <!-- UNLOCKED STATE -->
+    <div class="letter" id="letter">
+      <div class="letter-header">
+        <div class="checkmark">&#x2714;</div>
+        <h1>Congratulations, You Are Worthy</h1>
+        <p>The seal has been broken. Welcome, warrior.</p>
+      </div>
+
+      <div class="letter-body">
+        <p class="greeting">&#x1F3AE; Guys Night Briefing &#x1F3AE;</p>
+
+        <div class="detail-row">
+          <div class="detail-icon">&#x1F4CD;</div>
+          <div class="detail-content">
+            <label>Location</label>
+            <span>
+              <a href="https://maps.google.com/?q=5121+Skyline+Village+Loop+S,+Salem,+OR+97306" target="_blank" rel="noopener">
+                5121 Skyline Village Loop S, Salem, OR 97306
+              </a>
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-icon">&#x1F55B;</div>
+          <div class="detail-content">
+            <label>Doors Open</label>
+            <span>6:00 PM</span>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-icon">&#x1F3AE;</div>
+          <div class="detail-content">
+            <label>The Agenda</label>
+            <span>Snacks, video games, and good vibes</span>
+          </div>
+        </div>
+
+        <div class="reminder">Bring snacks, drinks, and a positive attitude!</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APPROVED_TAGS = ['n3matoad07', 'bucky566', 'thefreddy'];
+    const answerInput = document.getElementById('answer');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+
+    function attempt() {
+      const val = answerInput.value.trim().toLowerCase();
+      if (!val) {
+        errorMsg.textContent = 'Enter your gamertag, soldier.';
+        return;
+      }
+      if (APPROVED_TAGS.includes(val)) {
+        envelope.classList.add('hidden');
+        letter.classList.add('visible');
+      } else {
+        errorMsg.textContent = 'Access denied. That name is not recognized.';
+        answerInput.value = '';
+        answerInput.focus();
+      }
+    }
+
+    submitBtn.addEventListener('click', attempt);
+    answerInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') attempt();
+    });
+  </script>
+</body>
+</html>
