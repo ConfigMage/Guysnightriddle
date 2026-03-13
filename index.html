@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guys Night — Top Secret</title>
+  <title>CLASSIFIED // EYES ONLY</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@600;800&family=Inter:wght@400;600&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -14,111 +14,202 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0f0f1a;
-      font-family: 'Inter', sans-serif;
-      color: #e0d9c8;
+      background: #050a0f;
+      font-family: 'Share Tech Mono', monospace;
+      color: #c0d0c0;
       overflow: hidden;
     }
 
-    /* Animated background particles */
+    /* Scan line overlay */
     body::before {
       content: '';
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 65, 0.015) 2px,
+        rgba(0, 255, 65, 0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Matrix rain-style particles */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
       background:
-        radial-gradient(2px 2px at 20% 30%, rgba(255,215,0,0.3), transparent),
-        radial-gradient(2px 2px at 40% 70%, rgba(255,215,0,0.2), transparent),
-        radial-gradient(2px 2px at 60% 20%, rgba(255,215,0,0.3), transparent),
-        radial-gradient(2px 2px at 80% 60%, rgba(255,215,0,0.2), transparent),
-        radial-gradient(2px 2px at 10% 80%, rgba(255,215,0,0.15), transparent),
-        radial-gradient(2px 2px at 90% 40%, rgba(255,215,0,0.2), transparent);
-      animation: twinkle 4s ease-in-out infinite alternate;
+        radial-gradient(1px 1px at 10% 15%, rgba(0,255,65,0.4), transparent),
+        radial-gradient(1px 1px at 25% 45%, rgba(0,255,65,0.3), transparent),
+        radial-gradient(1px 1px at 40% 75%, rgba(0,255,65,0.2), transparent),
+        radial-gradient(1px 1px at 55% 25%, rgba(0,255,65,0.35), transparent),
+        radial-gradient(1px 1px at 70% 60%, rgba(0,255,65,0.25), transparent),
+        radial-gradient(1px 1px at 85% 35%, rgba(0,255,65,0.3), transparent),
+        radial-gradient(1px 1px at 15% 85%, rgba(0,255,65,0.2), transparent),
+        radial-gradient(1px 1px at 90% 80%, rgba(0,255,65,0.15), transparent),
+        radial-gradient(1.5px 1.5px at 50% 50%, rgba(255,0,0,0.15), transparent),
+        radial-gradient(1.5px 1.5px at 30% 90%, rgba(255,0,0,0.1), transparent);
+      animation: flicker 3s ease-in-out infinite alternate;
       pointer-events: none;
       z-index: 0;
     }
 
-    @keyframes twinkle {
-      0% { opacity: 0.5; }
-      100% { opacity: 1; }
+    @keyframes flicker {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.7; }
+    }
+
+    @keyframes glitch {
+      0%, 90%, 100% { transform: translate(0); }
+      92% { transform: translate(-2px, 1px); }
+      94% { transform: translate(2px, -1px); }
+      96% { transform: translate(-1px, -1px); }
+      98% { transform: translate(1px, 2px); }
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { border-color: rgba(0, 255, 65, 0.3); box-shadow: 0 0 20px rgba(0, 255, 65, 0.1), inset 0 0 20px rgba(0,0,0,0.5); }
+      50% { border-color: rgba(0, 255, 65, 0.6); box-shadow: 0 0 40px rgba(0, 255, 65, 0.2), inset 0 0 20px rgba(0,0,0,0.5); }
+    }
+
+    @keyframes textGlow {
+      0%, 100% { text-shadow: 0 0 10px rgba(0, 255, 65, 0.5), 0 0 20px rgba(0, 255, 65, 0.2); }
+      50% { text-shadow: 0 0 20px rgba(0, 255, 65, 0.8), 0 0 40px rgba(0, 255, 65, 0.4), 0 0 60px rgba(0, 255, 65, 0.1); }
+    }
+
+    @keyframes warningPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
     }
 
     .container {
       position: relative;
       z-index: 1;
-      width: 90%;
-      max-width: 520px;
+      width: 92%;
+      max-width: 540px;
     }
 
-    /* === ENVELOPE (LOCKED STATE) === */
+    /* === LOCKED STATE === */
     .envelope {
-      background: linear-gradient(145deg, #2a1f0e, #1a1408);
-      border: 2px solid #6b5328;
-      border-radius: 12px;
-      padding: 40px 32px;
+      background: linear-gradient(145deg, #0a1a0a, #050d05);
+      border: 1px solid rgba(0, 255, 65, 0.3);
+      border-radius: 4px;
+      padding: 40px 28px;
       text-align: center;
-      box-shadow:
-        0 0 40px rgba(107, 83, 40, 0.3),
-        inset 0 0 30px rgba(0,0,0,0.4);
-      transition: all 0.6s ease;
+      animation: borderPulse 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    .envelope::before {
+      content: '// SECURE TERMINAL v4.7.2';
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      font-size: 0.55rem;
+      color: rgba(0, 255, 65, 0.25);
+      letter-spacing: 1px;
+    }
+
+    .envelope::after {
+      content: 'CONNECTION ENCRYPTED';
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 0.55rem;
+      color: rgba(255, 0, 0, 0.4);
+      letter-spacing: 1px;
+      animation: warningPulse 2s ease-in-out infinite;
     }
 
     .envelope.hidden { display: none; }
 
     .seal {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 24px;
-      background: radial-gradient(circle, #c9a84c, #8b6914);
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 20px;
+      background: radial-gradient(circle, #0a1a0a 40%, transparent);
+      border: 2px solid rgba(0, 255, 65, 0.5);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
-      box-shadow: 0 0 20px rgba(201, 168, 76, 0.5);
-      animation: pulse 2s ease-in-out infinite;
+      font-size: 38px;
+      box-shadow: 0 0 30px rgba(0, 255, 65, 0.2), inset 0 0 15px rgba(0, 255, 65, 0.05);
+      animation: borderPulse 2s ease-in-out infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.4); }
-      50% { box-shadow: 0 0 35px rgba(201, 168, 76, 0.7); }
+    .top-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 6px;
+      color: rgba(255, 0, 0, 0.6);
+      margin-bottom: 6px;
+      animation: warningPulse 1.5s ease-in-out infinite;
     }
 
     .envelope h1 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.4rem;
-      color: #c9a84c;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      color: #00ff41;
+      margin-bottom: 6px;
+      letter-spacing: 4px;
+      animation: textGlow 3s ease-in-out infinite;
+    }
+
+    .envelope .subtitle {
+      font-size: 0.8rem;
+      color: rgba(0, 255, 65, 0.4);
       margin-bottom: 8px;
       letter-spacing: 2px;
     }
 
-    .envelope .subtitle {
-      font-size: 0.85rem;
-      color: #8a7d65;
+    .envelope .ominous-text {
+      font-size: 0.95rem;
+      color: rgba(200, 200, 200, 0.7);
       margin-bottom: 28px;
+      line-height: 1.7;
       font-style: italic;
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .riddle-box {
-      background: rgba(0,0,0,0.35);
-      border: 1px solid #4a3d20;
-      border-radius: 8px;
+      background: rgba(0, 255, 65, 0.03);
+      border: 1px solid rgba(0, 255, 65, 0.15);
+      border-left: 3px solid rgba(0, 255, 65, 0.5);
+      border-radius: 2px;
       padding: 20px;
       margin-bottom: 24px;
+      text-align: left;
     }
 
     .riddle-label {
-      font-size: 0.7rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      color: #6b5328;
+      letter-spacing: 4px;
+      color: rgba(0, 255, 65, 0.5);
       margin-bottom: 10px;
     }
 
     .riddle-text {
-      font-size: 1.05rem;
-      color: #d4c59e;
-      line-height: 1.6;
-      font-style: italic;
+      font-size: 1rem;
+      color: #a0c8a0;
+      line-height: 1.7;
     }
 
     .input-group {
@@ -129,42 +220,45 @@
     .input-group input {
       width: 100%;
       padding: 14px 18px;
-      background: rgba(0,0,0,0.4);
-      border: 2px solid #4a3d20;
-      border-radius: 8px;
-      color: #e0d9c8;
+      background: rgba(0, 255, 65, 0.03);
+      border: 1px solid rgba(0, 255, 65, 0.2);
+      border-radius: 2px;
+      color: #00ff41;
       font-size: 1rem;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Share Tech Mono', monospace;
       outline: none;
-      transition: border-color 0.3s;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
 
     .input-group input::placeholder {
-      color: #5a5040;
+      color: rgba(0, 255, 65, 0.2);
     }
 
     .input-group input:focus {
-      border-color: #c9a84c;
+      border-color: #00ff41;
+      box-shadow: 0 0 15px rgba(0, 255, 65, 0.15);
     }
 
     .submit-btn {
       width: 100%;
       padding: 14px;
-      background: linear-gradient(135deg, #6b5328, #c9a84c);
-      border: none;
-      border-radius: 8px;
-      color: #1a1408;
-      font-size: 1rem;
+      background: transparent;
+      border: 2px solid #00ff41;
+      border-radius: 2px;
+      color: #00ff41;
+      font-size: 0.85rem;
       font-weight: 600;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Orbitron', sans-serif;
       cursor: pointer;
-      letter-spacing: 1px;
-      transition: transform 0.2s, box-shadow 0.3s;
+      letter-spacing: 3px;
+      transition: all 0.3s;
+      text-transform: uppercase;
     }
 
     .submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(201, 168, 76, 0.4);
+      background: rgba(0, 255, 65, 0.1);
+      box-shadow: 0 0 25px rgba(0, 255, 65, 0.3);
+      transform: translateY(-1px);
     }
 
     .submit-btn:active {
@@ -172,14 +266,14 @@
     }
 
     .error-msg {
-      color: #c94c4c;
-      font-size: 0.85rem;
+      color: #ff3333;
+      font-size: 0.8rem;
       margin-top: 12px;
       min-height: 20px;
-      transition: opacity 0.3s;
+      letter-spacing: 1px;
     }
 
-    /* === LETTER (UNLOCKED STATE) === */
+    /* === UNLOCKED STATE === */
     .letter {
       display: none;
       text-align: center;
@@ -187,118 +281,103 @@
 
     .letter.visible {
       display: block;
-      animation: letterReveal 0.8s ease-out;
+      animation: letterReveal 1s ease-out;
     }
 
     @keyframes letterReveal {
-      0% { opacity: 0; transform: translateY(30px) scale(0.95); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: scale(0.9); filter: blur(10px); }
+      50% { filter: blur(2px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
     }
 
     .letter-header {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
-    .checkmark {
-      width: 70px;
-      height: 70px;
+    .status-icon {
+      width: 80px;
+      height: 80px;
       margin: 0 auto 16px;
-      background: radial-gradient(circle, #2ecc71, #1a9c4a);
+      background: radial-gradient(circle, #0a1a0a, transparent);
+      border: 2px solid #00ff41;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      box-shadow: 0 0 30px rgba(46, 204, 113, 0.4);
+      font-size: 34px;
+      box-shadow: 0 0 40px rgba(0, 255, 65, 0.3);
       animation: popIn 0.5s ease-out 0.3s both;
     }
 
     @keyframes popIn {
-      0% { transform: scale(0); }
+      0% { transform: scale(0); opacity: 0; }
       70% { transform: scale(1.15); }
-      100% { transform: scale(1); }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .letter-header h1 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.3rem;
-      color: #2ecc71;
-      margin-bottom: 4px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      color: #00ff41;
+      letter-spacing: 3px;
+      animation: textGlow 3s ease-in-out infinite;
     }
 
-    .letter-header p {
-      color: #8a7d65;
-      font-size: 0.85rem;
+    .letter-header .access-note {
+      color: rgba(0, 255, 65, 0.4);
+      font-size: 0.75rem;
+      margin-top: 4px;
+      letter-spacing: 2px;
     }
 
     .letter-body {
-      background: linear-gradient(145deg, #2a1f0e, #1a1408);
-      border: 2px solid #6b5328;
-      border-radius: 12px;
-      padding: 32px 28px;
-      box-shadow: 0 0 40px rgba(107, 83, 40, 0.3);
-      text-align: left;
+      background: linear-gradient(145deg, #0a1a0a, #050d05);
+      border: 1px solid rgba(0, 255, 65, 0.3);
+      border-radius: 4px;
+      padding: 32px 24px;
+      box-shadow: 0 0 30px rgba(0, 255, 65, 0.1);
     }
 
-    .letter-body .greeting {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.1rem;
-      color: #c9a84c;
-      text-align: center;
-      margin-bottom: 24px;
+    .dossier-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 5px;
+      color: rgba(255, 0, 0, 0.5);
+      margin-bottom: 20px;
+      animation: warningPulse 2s ease-in-out infinite;
     }
 
-    .detail-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(107, 83, 40, 0.25);
+    .secret-message {
+      font-size: 1.5rem;
+      color: #00ff41;
+      line-height: 1.6;
+      padding: 24px 16px;
+      background: rgba(0, 255, 65, 0.03);
+      border: 1px solid rgba(0, 255, 65, 0.15);
+      border-radius: 2px;
+      margin-bottom: 20px;
+      animation: textGlow 3s ease-in-out infinite;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
     }
 
-    .detail-row:last-child { border-bottom: none; }
-
-    .detail-icon {
-      font-size: 22px;
-      flex-shrink: 0;
-      width: 36px;
-      text-align: center;
-    }
-
-    .detail-content label {
-      display: block;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #6b5328;
-      margin-bottom: 4px;
-    }
-
-    .detail-content span {
-      font-size: 0.95rem;
-      color: #d4c59e;
-      line-height: 1.5;
-    }
-
-    .detail-content a {
-      color: #c9a84c;
-      text-decoration: none;
-    }
-
-    .detail-content a:hover {
-      text-decoration: underline;
-    }
-
-    .reminder {
-      text-align: center;
+    .bottom-warning {
       margin-top: 24px;
-      padding: 16px;
-      background: rgba(201, 168, 76, 0.08);
-      border: 1px dashed #4a3d20;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      color: #c9a84c;
-      font-weight: 600;
+      padding: 14px;
+      border: 1px dashed rgba(255, 0, 0, 0.3);
+      border-radius: 2px;
+      font-size: 0.7rem;
+      color: rgba(255, 0, 0, 0.5);
+      letter-spacing: 3px;
+      animation: warningPulse 2s ease-in-out infinite;
+    }
+
+    .classified-stamp {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.55rem;
+      color: rgba(0, 255, 65, 0.15);
+      margin-top: 20px;
+      letter-spacing: 2px;
     }
   </style>
 </head>
@@ -307,73 +386,55 @@
   <div class="container">
     <!-- LOCKED STATE -->
     <div class="envelope" id="envelope">
-      <div class="seal">&#x1F512;</div>
+      <div class="seal">&#x1F575;</div>
+      <div class="top-label">EYES ONLY</div>
       <h1>CLASSIFIED</h1>
-      <p class="subtitle">Guys Night Intelligence Briefing</p>
+      <p class="subtitle">Clearance Level: Omega Black</p>
+      <p class="ominous-text">Answer the riddle to learn the secret that nobody knows. Only the worthy shall pass beyond this point. There is no second chance.</p>
 
       <div class="riddle-box">
-        <div class="riddle-label">The Riddle</div>
-        <p class="riddle-text">"To gain access to this information, you must answer the riddle &mdash; What do they call you when you are found on the online battlefield?"</p>
+        <div class="riddle-label">&#x25B6; Intelligence Prompt</div>
+        <p class="riddle-text">What do they call you when you are mining or playing Bed Wars?</p>
       </div>
 
       <div class="input-group">
         <input
           type="text"
           id="answer"
-          placeholder="Enter your gamertag..."
+          placeholder="Enter response..."
           autocomplete="off"
         />
       </div>
-      <button class="submit-btn" id="submitBtn">BREAK THE SEAL</button>
+      <button class="submit-btn" id="submitBtn">Decrypt File</button>
       <p class="error-msg" id="errorMsg"></p>
     </div>
 
     <!-- UNLOCKED STATE -->
     <div class="letter" id="letter">
       <div class="letter-header">
-        <div class="checkmark">&#x2714;</div>
-        <h1>Congratulations, You Are Worthy</h1>
-        <p>The seal has been broken. Welcome, warrior.</p>
+        <div class="status-icon">&#x1F513;</div>
+        <h1>ACCESS GRANTED</h1>
+        <p class="access-note">Decryption complete. File unlocked.</p>
       </div>
 
       <div class="letter-body">
-        <p class="greeting">&#x1F3AE; Guys Night Briefing &#x1F3AE;</p>
+        <p class="dossier-label">&#x26A0; TOP SECRET INTEL &#x26A0;</p>
 
-        <div class="detail-row">
-          <div class="detail-icon">&#x1F4CD;</div>
-          <div class="detail-content">
-            <label>Location</label>
-            <span>
-              <a href="https://maps.google.com/?q=5121+Skyline+Village+Loop+S,+Salem,+OR+97306" target="_blank" rel="noopener">
-                5121 Skyline Village Loop S, Salem, OR 97306
-              </a>
-            </span>
-          </div>
+        <div class="secret-message">
+          Uncle Bucky is going crazy on this flight!!
         </div>
 
-        <div class="detail-row">
-          <div class="detail-icon">&#x1F55B;</div>
-          <div class="detail-content">
-            <label>Doors Open</label>
-            <span>6:00 PM</span>
-          </div>
+        <div class="bottom-warning">
+          THIS MESSAGE WILL SELF-DESTRUCT. DO NOT SHARE.
         </div>
-
-        <div class="detail-row">
-          <div class="detail-icon">&#x1F3AE;</div>
-          <div class="detail-content">
-            <label>The Agenda</label>
-            <span>Snacks, video games, and good vibes</span>
-          </div>
-        </div>
-
-        <div class="reminder">Bring snacks, drinks, and a positive attitude!</div>
       </div>
+
+      <p class="classified-stamp">// TRANSMISSION COMPLETE // END OF FILE //</p>
     </div>
   </div>
 
   <script>
-    const APPROVED_TAGS = ['n3matoad07', 'bucky566', 'thefreddy', 'liddellrayne'];
+    const CORRECT_ANSWER = 'bucky565';
     const answerInput = document.getElementById('answer');
     const submitBtn = document.getElementById('submitBtn');
     const errorMsg = document.getElementById('errorMsg');
@@ -383,14 +444,14 @@
     function attempt() {
       const val = answerInput.value.trim().toLowerCase();
       if (!val) {
-        errorMsg.textContent = 'Enter your gamertag, soldier.';
+        errorMsg.textContent = '> ERROR: Input required. Enter your response.';
         return;
       }
-      if (APPROVED_TAGS.includes(val)) {
+      if (val === CORRECT_ANSWER) {
         envelope.classList.add('hidden');
         letter.classList.add('visible');
       } else {
-        errorMsg.textContent = 'Access denied. That name is not recognized.';
+        errorMsg.textContent = '> ACCESS DENIED. Identity not recognized.';
         answerInput.value = '';
         answerInput.focus();
       }
